@@ -1,0 +1,177 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 45 20% 97%;
+    --foreground: 150 30% 15%;
+
+    --card: 45 30% 99%;
+    --card-foreground: 150 30% 15%;
+
+    --popover: 45 30% 99%;
+    --popover-foreground: 150 30% 15%;
+
+    --primary: 152 45% 28%;
+    --primary-foreground: 45 30% 99%;
+
+    --secondary: 35 80% 55%;
+    --secondary-foreground: 150 30% 15%;
+
+    --muted: 45 15% 92%;
+    --muted-foreground: 150 15% 45%;
+
+    --accent: 35 80% 55%;
+    --accent-foreground: 150 30% 15%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 45 30% 99%;
+
+    --border: 45 20% 88%;
+    --input: 45 20% 88%;
+    --ring: 152 45% 28%;
+
+    --radius: 0.75rem;
+
+    /* Custom tokens */
+    --forest: 152 45% 28%;
+    --forest-light: 152 35% 45%;
+    --forest-dark: 152 50% 18%;
+    --amber: 35 80% 55%;
+    --amber-light: 35 85% 70%;
+    --amber-dark: 35 75% 40%;
+    --earth: 25 30% 35%;
+    --earth-light: 25 20% 60%;
+    --cream: 45 30% 97%;
+    --cream-dark: 45 25% 92%;
+    
+    /* Gradients */
+    --gradient-hero: linear-gradient(135deg, hsl(152 45% 28%) 0%, hsl(152 35% 38%) 50%, hsl(35 80% 55%) 100%);
+    --gradient-card: linear-gradient(180deg, hsl(45 30% 99%) 0%, hsl(45 25% 96%) 100%);
+    --gradient-sidebar: linear-gradient(180deg, hsl(152 50% 18%) 0%, hsl(152 45% 25%) 100%);
+    
+    /* Shadows */
+    --shadow-sm: 0 1px 2px 0 hsl(152 30% 20% / 0.05);
+    --shadow-md: 0 4px 6px -1px hsl(152 30% 20% / 0.08), 0 2px 4px -2px hsl(152 30% 20% / 0.05);
+    --shadow-lg: 0 10px 15px -3px hsl(152 30% 20% / 0.1), 0 4px 6px -4px hsl(152 30% 20% / 0.05);
+    --shadow-glow: 0 0 20px hsl(152 45% 28% / 0.3);
+
+    --sidebar-background: 152 50% 18%;
+    --sidebar-foreground: 45 30% 95%;
+    --sidebar-primary: 35 80% 55%;
+    --sidebar-primary-foreground: 150 30% 15%;
+    --sidebar-accent: 152 40% 25%;
+    --sidebar-accent-foreground: 45 30% 95%;
+    --sidebar-border: 152 40% 25%;
+    --sidebar-ring: 35 80% 55%;
+  }
+
+  .dark {
+    --background: 150 30% 8%;
+    --foreground: 45 30% 95%;
+
+    --card: 150 25% 12%;
+    --card-foreground: 45 30% 95%;
+
+    --popover: 150 25% 12%;
+    --popover-foreground: 45 30% 95%;
+
+    --primary: 152 45% 40%;
+    --primary-foreground: 150 30% 8%;
+
+    --secondary: 35 70% 50%;
+    --secondary-foreground: 150 30% 8%;
+
+    --muted: 150 20% 18%;
+    --muted-foreground: 45 15% 65%;
+
+    --accent: 35 70% 50%;
+    --accent-foreground: 150 30% 8%;
+
+    --destructive: 0 62% 50%;
+    --destructive-foreground: 45 30% 95%;
+
+    --border: 150 20% 20%;
+    --input: 150 20% 20%;
+    --ring: 152 45% 40%;
+
+    --sidebar-background: 150 30% 6%;
+    --sidebar-foreground: 45 30% 95%;
+    --sidebar-primary: 35 70% 50%;
+    --sidebar-primary-foreground: 150 30% 8%;
+    --sidebar-accent: 150 25% 15%;
+    --sidebar-accent-foreground: 45 30% 95%;
+    --sidebar-border: 150 20% 15%;
+    --sidebar-ring: 35 70% 50%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-outfit antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-outfit font-semibold tracking-tight;
+  }
+}
+
+@layer utilities {
+  .gradient-hero {
+    background: var(--gradient-hero);
+  }
+  
+  .gradient-card {
+    background: var(--gradient-card);
+  }
+  
+  .gradient-sidebar {
+    background: var(--gradient-sidebar);
+  }
+  
+  .shadow-card {
+    box-shadow: var(--shadow-md);
+  }
+  
+  .shadow-card-hover {
+    box-shadow: var(--shadow-lg);
+  }
+  
+  .shadow-glow {
+    box-shadow: var(--shadow-glow);
+  }
+  
+  .text-gradient {
+    background: var(--gradient-hero);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: hsl(var(--muted));
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--muted-foreground) / 0.3);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--muted-foreground) / 0.5);
+}
